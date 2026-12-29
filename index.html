@@ -4,19 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4f0">
-  <meta name="description" content="مَهْل، مشغل ملابس شتوية نسائية ورجالية بتفاصيل منسوجة على مهل." />
-  <title>مَهْل | مشغل الشتاء</title>
+  <meta name="description" content="مَهْل، طبقات شتوية مختارة للنساء والرجال، تجمع الراحة بالتفاصيل الهادئة." />
+  <title>مَهْل | اختيارات الشتاء</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
 </head>
 <body>
+  <section class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" aria-describedby="welcomeCopy" hidden>
+    <div class="welcome-card" dir="rtl">
+      <span class="welcome-mark" aria-hidden="true">م</span>
+      <span class="welcome-kicker">مجموعة مَهْل / شتاء ٢٠٢٦</span>
+      <h1 id="welcomeTitle">خذ وقتك.<br><span>اختر طبقتك.</span></h1>
+      <p id="welcomeCopy">قطع شتوية هادئة، صُممت لترافق يومك من أول نسمة باردة.</p>
+      <button class="welcome-start" id="welcomeStart" type="button">ابدأ التصفح</button>
+      <span class="welcome-footnote">مَهْل، تفاصيل تبقى</span>
+    </div>
+  </section>
   <header class="site-header">
     <div class="nav-pill" id="navPill" dir="ltr">
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
-      <a class="brand" href="#top" aria-label="مَهْل، البداية" dir="rtl"><span class="brand-letter">م</span><span class="brand-name">مَهْل</span><small>WINTER STUDIO</small></a>
+      <a class="brand" id="brandLink" href="#top" aria-label="مَهْل، البداية" dir="rtl"><span class="brand-letter">م</span><span class="brand-name">مَهْل</span><small>WINTER STUDIO</small></a>
       <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية" dir="rtl">
         <a href="#lookbook">الإطلالات</a>
         <a href="#house">الدار</a>
@@ -36,30 +46,30 @@
   <main id="top">
     <section class="lookbook page-wrap" id="lookbook" aria-labelledby="lookTitle" dir="ltr">
       <div class="look-intro" dir="rtl">
-        <span class="eyebrow">مَهْل / مجموعة الشتاء</span>
-        <h1 id="lookTitle">طبقات<br><em>تسكن يومك.</em></h1>
-        <p>إطلالات مختارة من معاطف صوفية وكنزات دافئة، تجمع تفاصيلها بين هدوء اللون وراحة الحركة.</p>
-        <div class="look-picker-label"><span>اختر إطلالة</span><span id="lookCaption">الصباح الهادئ / ٠١</span></div>
+        <span class="eyebrow">مجموعة مَهْل / ٢٠٢٦</span>
+        <h1 id="lookTitle">شتاءٌ<br><em>بتفاصيلك.</em></h1>
+        <p>قطع منتقاة للبرد، بألوان يسهل تنسيقها وملمس يرافقك طوال اليوم.</p>
+        <div class="look-picker-label"><span>تصفّح الإطلالات</span><span id="lookCaption">بداية هادئة / ٠١</span></div>
         <div class="look-picker" role="group" aria-label="تبديل الإطلالة">
-          <button class="look-choice is-active" type="button" data-look="0" aria-pressed="true" aria-label="إطلالة الصباح الهادئ"><img src="assets/mahl-look-01.jpg" alt=""><span>٠١</span></button>
-          <button class="look-choice" type="button" data-look="1" aria-pressed="false" aria-label="إطلالة لون المدينة"><img src="assets/mahl-look-02.jpg" alt=""><span>٠٢</span></button>
-          <button class="look-choice" type="button" data-look="2" aria-pressed="false" aria-label="إطلالة آخر النهار"><img src="assets/mahl-look-03.jpg" alt=""><span>٠٣</span></button>
+          <button class="look-choice is-active" type="button" data-look="0" aria-pressed="true" aria-label="إطلالة بداية هادئة"><img src="assets/mahl-look-01.jpg" alt=""><span>٠١</span></button>
+          <button class="look-choice" type="button" data-look="1" aria-pressed="false" aria-label="إطلالة خطوة المدينة"><img src="assets/mahl-look-02.jpg" alt=""><span>٠٢</span></button>
+          <button class="look-choice" type="button" data-look="2" aria-pressed="false" aria-label="إطلالة مساء دافئ"><img src="assets/mahl-look-03.jpg" alt=""><span>٠٣</span></button>
         </div>
-        <div class="look-meta"><span>نساء ورجال</span><span>خريف وشتاء ٢٠٢٦</span></div>
+        <div class="look-meta"><span>للنساء والرجال</span><span>موسم الشتاء ٢٠٢٦</span></div>
       </div>
 
       <figure class="look-stage">
-        <img id="lookImage" src="assets/mahl-look-01.jpg" alt="إطلالة نسائية بمعطف صوفي أزرق ثلجي" fetchpriority="high">
+        <img id="lookImage" src="assets/mahl-look-01.jpg" alt="إطلالة نسائية بمعطف صوفي أزرق جليدي" fetchpriority="high">
         <span class="stage-index" id="stageIndex">LOOK / ٠١</span>
-        <figcaption><span id="stageCaption">الصباح الهادئ</span><span>مَهْل، شتاء ٢٠٢٦</span></figcaption>
+        <figcaption><span id="stageCaption">بداية هادئة</span><span>مَهْل، شتاء ٢٠٢٦</span></figcaption>
       </figure>
 
       <aside class="product-rail" dir="rtl" aria-label="قطع الإطلالة المختارة">
         <div class="rail-heading"><span class="eyebrow">من الإطلالة</span><span id="lookCount">٠٣ قطع</span></div>
         <div class="look-products" id="lookProducts" aria-live="polite">
-          <article class="look-product" data-product-id="coat-rime"><img src="assets/mahl-look-01.jpg" alt="معطف ريمة"><div class="look-product-copy"><small>صوف إيطالي</small><h2>معطف ريمة</h2><span>أزرق ثلجي</span><strong>٨٤٠ ر.س</strong></div><div class="look-product-actions"><button class="favorite-button" type="button" aria-label="حفظ معطف ريمة" aria-pressed="false">♡</button><button class="add-button" type="button" data-add="coat-rime" aria-label="إضافة معطف ريمة إلى الحقيبة">أضف</button></div></article>
-          <article class="look-product" data-product-id="knit-samar"><img src="assets/mahl-fabric.jpg" alt="كنزة سمر"><div class="look-product-copy"><small>ميرينو خفيف</small><h2>كنزة سمر</h2><span>موف هادئ</span><strong>٤٢٠ ر.س</strong></div><div class="look-product-actions"><button class="favorite-button" type="button" aria-label="حفظ كنزة سمر" aria-pressed="false">♡</button><button class="add-button" type="button" data-add="knit-samar" aria-label="إضافة كنزة سمر إلى الحقيبة">أضف</button></div></article>
-          <article class="look-product" data-product-id="shawl-nasaj"><img src="assets/mahl-scarf.jpg" alt="وشاح نسيج"><div class="look-product-copy"><small>نسيج محبوك</small><h2>وشاح نسيج</h2><span>أخضر غابة</span><strong>١٩٥ ر.س</strong></div><div class="look-product-actions"><button class="favorite-button" type="button" aria-label="حفظ وشاح نسيج" aria-pressed="false">♡</button><button class="add-button" type="button" data-add="shawl-nasaj" aria-label="إضافة وشاح نسيج إلى الحقيبة">أضف</button></div></article>
+          <article class="look-product" data-product-id="coat-rime"><img src="assets/mahl-look-01.jpg" alt="معطف سَكَن"><div class="look-product-copy"><small>صوف ناعم</small><h2>معطف سَكَن</h2><span>أزرق جليدي</span><strong>٨٤٠ ر.س</strong></div><div class="look-product-actions"><button class="favorite-button" type="button" aria-label="حفظ معطف سَكَن" aria-pressed="false">♡</button><button class="add-button" type="button" data-add="coat-rime" aria-label="إضافة معطف سَكَن إلى الحقيبة">أضف</button></div></article>
+          <article class="look-product" data-product-id="knit-samar"><img src="assets/mahl-fabric.jpg" alt="كنزة هِتان"><div class="look-product-copy"><small>ميرينو خفيف</small><h2>كنزة هِتان</h2><span>توتي باهت</span><strong>٤٢٠ ر.س</strong></div><div class="look-product-actions"><button class="favorite-button" type="button" aria-label="حفظ كنزة هِتان" aria-pressed="false">♡</button><button class="add-button" type="button" data-add="knit-samar" aria-label="إضافة كنزة هِتان إلى الحقيبة">أضف</button></div></article>
+          <article class="look-product" data-product-id="shawl-nasaj"><img src="assets/mahl-scarf.jpg" alt="وشاح سَرى"><div class="look-product-copy"><small>نسيج محبوك</small><h2>وشاح سَرى</h2><span>أخضر صنوبر</span><strong>١٩٥ ر.س</strong></div><div class="look-product-actions"><button class="favorite-button" type="button" aria-label="حفظ وشاح سَرى" aria-pressed="false">♡</button><button class="add-button" type="button" data-add="shawl-nasaj" aria-label="إضافة وشاح سَرى إلى الحقيبة">أضف</button></div></article>
         </div>
         <p class="empty-look" id="emptyLook" hidden>لا توجد قطعة بهذا الاسم ضمن الإطلالة.</p>
         <span class="rail-note">التفاصيل تبدأ من الخامة</span>
@@ -68,38 +78,38 @@
 
     <section class="philosophy page-wrap" id="house" dir="ltr">
       <figure class="philosophy-photo"><img src="assets/mahl-fabric.jpg" alt="تفاصيل ملمس صوف شتوي بألوان مَهْل" loading="lazy"><figcaption>من دفتر الخامات / ٠١</figcaption></figure>
-      <div class="philosophy-copy" dir="rtl"><span class="eyebrow">ما نؤمن به</span><h2>لا تبدأ الحكاية<br>من الرفّ، بل من <em>الخامة.</em></h2><p>نترك للقماش أن يقترح شكله، ثم نختار القصّة واللون والتفاصيل التي تمنح كل طبقة مكانها في يومك.</p><span class="signature">دار مَهْل للشتاء</span></div>
+      <div class="philosophy-copy" dir="rtl"><span class="eyebrow">فلسفة مَهْل</span><h2>كل خيط<br>يحمل <em>حكايته.</em></h2><p>نبدأ بملمس يليق بالبرد، ونختار له قصّة عملية ولوناً ينسجم مع خزانة يومك.</p><span class="signature">اختيارات صنعتها مَهْل</span></div>
     </section>
 
     <section class="edits page-wrap" id="edits">
-      <header class="section-heading" dir="ltr"><h2 dir="rtl">ثلاثة فصول،<br><em>ويد واحدة.</em></h2><p dir="rtl">تبدأ الإطلالة من لحظة مختلفة في اليوم؛ وتجمع الفصول كلها عناية المشغل بالتفصيل.</p></header>
+      <header class="section-heading" dir="ltr"><h2 dir="rtl">ثلاث إطلالات،<br><em>ومزاجك يختار.</em></h2><p dir="rtl">من صباح سريع إلى مساء طويل، نسّق طبقاتك على طريقتك.</p></header>
       <div class="edit-grid" dir="ltr">
-        <button class="edit-card edit-one" type="button" data-open-look="0"><img src="assets/mahl-look-01.jpg" alt="معطف أزرق هادئ ضمن مجموعة مَهْل" loading="lazy"><span class="edit-caption" dir="rtl"><small>الفصل الأول</small><strong>صباح هادئ</strong></span></button>
-        <button class="edit-card edit-two" type="button" data-open-look="1"><img src="assets/mahl-look-02.jpg" alt="جاكيت رجالي بلون التوت من مجموعة مَهْل" loading="lazy"><span class="edit-caption" dir="rtl"><small>الفصل الثاني</small><strong>لون المدينة</strong></span></button>
-        <button class="edit-card edit-three" type="button" data-open-look="2"><img src="assets/mahl-look-03.jpg" alt="إطلالتان شتويتان في مشهد حضري" loading="lazy"><span class="edit-caption" dir="rtl"><small>الفصل الثالث</small><strong>آخر النهار</strong></span></button>
+        <button class="edit-card edit-one" type="button" data-open-look="0"><img src="assets/mahl-look-01.jpg" alt="معطف أزرق هادئ ضمن مجموعة مَهْل" loading="lazy"><span class="edit-caption" dir="rtl"><small>إطلالة ٠١</small><strong>بداية هادئة</strong></span></button>
+        <button class="edit-card edit-two" type="button" data-open-look="1"><img src="assets/mahl-look-02.jpg" alt="جاكيت رجالي بلون التوت من مجموعة مَهْل" loading="lazy"><span class="edit-caption" dir="rtl"><small>إطلالة ٠٢</small><strong>خطوة المدينة</strong></span></button>
+        <button class="edit-card edit-three" type="button" data-open-look="2"><img src="assets/mahl-look-03.jpg" alt="إطلالتان شتويتان في مشهد حضري" loading="lazy"><span class="edit-caption" dir="rtl"><small>إطلالة ٠٣</small><strong>مساء دافئ</strong></span></button>
       </div>
     </section>
 
-    <section class="craft-film" id="craft"><img src="assets/mahl-craft.jpg" alt="يد تخيط طبقة شتوية مبطنة في مشغل مَهْل" loading="lazy"><span class="film-shade"></span><div class="craft-title" dir="rtl"><span class="eyebrow">داخل المشغل</span><h2>يُنجز بتؤدة.<br><em>ويُحاك باليد.</em></h2><p>الطبقة الجيدة لا تحتاج إلى استعجال، بل إلى عين تعرف موضع الغرزة.</p></div><span class="film-label">مَهْل / ATELIER</span></section>
+    <section class="craft-film" id="craft"><img src="assets/mahl-craft.jpg" alt="يد تخيط طبقة شتوية مبطنة في مشغل مَهْل" loading="lazy"><span class="film-shade"></span><div class="craft-title" dir="rtl"><span class="eyebrow">داخل المشغل</span><h2>صُنع بعناية.<br><em>ليدوم معك.</em></h2><p>نراجع القصّة والملمس والتفاصيل الصغيرة قبل أن تكتمل كل قطعة.</p></div><span class="film-label">مَهْل / ATELIER</span></section>
 
     <section class="materials page-wrap" id="materials" dir="ltr">
-      <div class="material-copy" dir="rtl"><span class="eyebrow">دراسة الخامة / ٠١</span><h2>اختر القماش<br><em>قبل القصّة.</em></h2><p id="fabricDescription">صوف ناعم بطيات هادئة، يوازن بين الدفء وخفة الحركة.</p><div class="fabric-options" role="group" aria-label="اختيار نوع القماش"><button class="fabric-option is-active" type="button" data-fabric="wool" aria-pressed="true"><img src="assets/mahl-fabric.jpg" alt="قماش صوف ناعم"><span><small>٠١</small> صوف ناعم</span></button><button class="fabric-option" type="button" data-fabric="knit" aria-pressed="false"><img src="assets/mahl-scarf.jpg" alt="نسيج صوفي محبوك"><span><small>٠٢</small> نسيج محبوك</span></button><button class="fabric-option" type="button" data-fabric="quilt" aria-pressed="false"><img src="assets/mahl-craft.jpg" alt="نسيج مبطن"><span><small>٠٣</small> مبطن خفيف</span></button></div><div class="fabric-counter"><span id="fabricName">صوف ناعم</span><span id="fabricNumber">٠١ من ٠٣</span></div></div>
+      <div class="material-copy" dir="rtl"><span class="eyebrow">دراسة الخامة / ٠١</span><h2>دفء يبدأ<br><em>من الملمس.</em></h2><p id="fabricDescription">اختَر ملمساً يناسب طريقتك في ارتداء طبقات الشتاء.</p><div class="fabric-options" role="group" aria-label="اختيار نوع القماش"><button class="fabric-option is-active" type="button" data-fabric="wool" aria-pressed="true"><img src="assets/mahl-fabric.jpg" alt="قماش صوف ناعم"><span><small>٠١</small> صوف ناعم</span></button><button class="fabric-option" type="button" data-fabric="knit" aria-pressed="false"><img src="assets/mahl-scarf.jpg" alt="نسيج صوفي محبوك"><span><small>٠٢</small> نسيج محبوك</span></button><button class="fabric-option" type="button" data-fabric="quilt" aria-pressed="false"><img src="assets/mahl-craft.jpg" alt="نسيج مبطن"><span><small>٠٣</small> مبطن خفيف</span></button></div><div class="fabric-counter"><span id="fabricName">صوف ناعم</span><span id="fabricNumber">٠١ من ٠٣</span></div></div>
       <figure class="fabric-arch" id="fabricArch"><img id="fabricImage" src="assets/mahl-fabric.jpg" alt="طيات صوف ناعم بألوان شتوية" loading="lazy"><button class="fabric-hotspot" id="fabricZoom" type="button" aria-label="تفحّص ملمس القماش"></button><button class="fabric-zoom-label" id="fabricZoomLabel" type="button">قرّب ملمس القماش</button><figcaption>مَهْل / MATERIAL STUDY</figcaption></figure>
     </section>
 
     <section class="process-section" id="process"><div class="process-inner page-wrap" dir="ltr">
-      <div class="process-copy" dir="rtl"><span class="eyebrow">مراحل مَهْل / ٠١ إلى ٠٤</span><h2>من أول محادثة<br><em>إلى آخر غرزة.</em></h2><p class="process-intro">كل قرار صغير يترك أثراً في القطعة التي ترافقك.</p><div class="process-list" role="group" aria-label="مراحل تجهيز القطعة"><button class="process-step is-active" type="button" data-step="0" aria-pressed="true"><span>٠١</span><span><strong>نلتقي بالفكرة</strong><small>نستمع إلى احتياج القطعة واستخدامها.</small></span></button><button class="process-step" type="button" data-step="1" aria-pressed="false"><span>٠٢</span><span><strong>نختار القماش</strong><small>نقارن الملمس والوزن واللون.</small></span></button><button class="process-step" type="button" data-step="2" aria-pressed="false"><span>٠٣</span><span><strong>نضبط القصّة</strong><small>نوازن بين الشكل وراحة الحركة.</small></span></button><button class="process-step" type="button" data-step="3" aria-pressed="false"><span>٠٤</span><span><strong>نختمها بغرزة</strong><small>مراجعة أخيرة قبل خروجها من المشغل.</small></span></button></div></div>
+      <div class="process-copy" dir="rtl"><span class="eyebrow">كيف تُصنع القطعة / ٠١ إلى ٠٤</span><h2>من اختيار اللون<br><em>إلى اكتمال القطعة.</em></h2><p class="process-intro">نوازن بين الراحة والشكل في كل خطوة من العمل.</p><div class="process-list" role="group" aria-label="مراحل تجهيز القطعة"><button class="process-step is-active" type="button" data-step="0" aria-pressed="true"><span>٠١</span><span><strong>نحدد احتياجك</strong><small>نعرف كيف سترافقك القطعة في يومك.</small></span></button><button class="process-step" type="button" data-step="1" aria-pressed="false"><span>٠٢</span><span><strong>نختار الملمس</strong><small>نوازن بين الدفء والخفة واللون.</small></span></button><button class="process-step" type="button" data-step="2" aria-pressed="false"><span>٠٣</span><span><strong>نراجع القصّة</strong><small>نضبط التفاصيل لتمنحك حركة أسهل.</small></span></button><button class="process-step" type="button" data-step="3" aria-pressed="false"><span>٠٤</span><span><strong>نُنهي التفاصيل</strong><small>فحص أخير للخياطة والملاءمة.</small></span></button></div></div>
       <figure class="process-visual"><img id="processImage" src="assets/mahl-atelier.jpg" alt="طاولة العمل والأقمشة داخل مشغل مَهْل" loading="lazy"><span class="process-count" id="processImageLabel">٠١ / ٠٤</span></figure>
     </div></section>
 
-    <section class="studio-note" id="note"><div class="note-inner page-wrap" dir="ltr"><figure class="note-image"><img id="noteImage" src="assets/mahl-look-03.jpg" alt="إطلالة شتوية من مَهْل" loading="lazy"></figure><div class="note-copy" dir="rtl"><span class="eyebrow">من دفتر المشغل</span><span class="quote-glyph" aria-hidden="true">“</span><blockquote id="studioQuote">نحبّ القطعة التي تتذكرها اليد قبل أن تتذكرها العين.</blockquote><div class="note-credit"><span class="note-rule"></span><span id="quoteLabel">فكرة مَهْل / ٠١</span></div><div class="quote-controls"><button id="quotePrev" type="button">السابق</button><span id="quoteProgress">٠١ من ٠٣</span><button id="quoteNext" type="button">التالي</button></div></div></div></section>
+    <section class="studio-note" id="note"><div class="note-inner page-wrap" dir="ltr"><figure class="note-image"><img id="noteImage" src="assets/mahl-look-03.jpg" alt="إطلالة شتوية من مَهْل" loading="lazy"></figure><div class="note-copy" dir="rtl"><span class="eyebrow">كلمات من مَهْل</span><span class="quote-glyph" aria-hidden="true">“</span><blockquote id="studioQuote">أجمل ما في القطعة أن تشعر بها قبل أن تلاحظ تفاصيلها.</blockquote><div class="note-credit"><span class="note-rule"></span><span id="quoteLabel">ملاحظة مَهْل / ٠١</span></div><div class="quote-controls"><button id="quotePrev" type="button">السابق</button><span id="quoteProgress">٠١ من ٠٣</span><button id="quoteNext" type="button">التالي</button></div></div></div></section>
 
-    <section class="atelier-banner" id="studio"><img src="assets/mahl-atelier.jpg" alt="مشغل مَهْل مضاء بضوء الشتاء وأقمشة معلقة" loading="lazy"><span class="atelier-wash"></span><div class="atelier-title" dir="rtl"><span class="eyebrow">المكان الذي تبدأ منه القطعة</span><h2>في مشغل<br><em>مَهْل.</em></h2><p>بين ضوء الصباح ورفوف الخامة، تأخذ التفاصيل وقتها.</p><a href="#appointment" class="text-link light-link">اطلب موعداً للتنسيق</a></div><span class="atelier-index">مَهْل / STUDIO</span></section>
+    <section class="atelier-banner" id="studio"><img src="assets/mahl-atelier.jpg" alt="مشغل مَهْل مضاء بضوء الشتاء وأقمشة معلقة" loading="lazy"><span class="atelier-wash"></span><div class="atelier-title" dir="rtl"><span class="eyebrow">هنا تبدأ التفاصيل</span><h2>في قلب<br><em>مَهْل.</em></h2><p>نختار الأقمشة ونرتب الطبقات حتى تجد كل قطعة شكلها.</p><a href="#appointment" class="text-link light-link">احجز زيارة للمشغل</a></div><span class="atelier-index">مَهْل / STUDIO</span></section>
 
-    <section class="appointment page-wrap" id="appointment" dir="ltr"><div class="appointment-heading" dir="rtl"><span class="eyebrow">زيارة مشغل مَهْل</span><h2>موعد<br><em>على مَهْل.</em></h2><p>اختر نوع الجلسة ووقتاً يناسبك. هذا نموذج معاينة، ولن يُرسل طلب الموعد إلى جهة خارجية.</p></div><form class="appointment-form" id="appointmentForm" dir="rtl"><fieldset><legend>ما الذي ترغب به؟</legend><div class="service-options"><label><input type="radio" name="service" value="fabric" checked><span>اختيار القماش</span></label><label><input type="radio" name="service" value="styling"><span>تنسيق إطلالة</span></label><label><input type="radio" name="service" value="atelier"><span>زيارة المشغل</span></label></div></fieldset><div class="form-row"><label>اليوم<input type="date" name="date" required></label><label>الوقت<select name="time" required><option value="">اختر الوقت</option><option>صباحاً</option><option>بعد الظهر</option><option>مساءً</option></select></label></div><div class="form-row"><label>الاسم<input type="text" name="name" placeholder="الاسم" required></label><label>البريد الإلكتروني<input type="email" name="email" placeholder="name@example.com" required></label></div><label class="message-label">ملاحظة للمشغل<textarea name="message" rows="2" placeholder="ما الذي تود معرفته؟"></textarea></label><button class="request-button" type="submit">طلب موعد مبدئي</button><small class="form-note">نموذج تجريبي؛ لا تُحفظ البيانات ولا يُرسل الموعد.</small></form></section>
+    <section class="appointment page-wrap" id="appointment" dir="ltr"><div class="appointment-heading" dir="rtl"><span class="eyebrow">زيارة مَهْل</span><h2>لقاء<br><em>على ذوقك.</em></h2><p>اختر موضوع الزيارة والوقت المناسب. النموذج للمعاينة فقط ولا يرسل طلباً.</p></div><form class="appointment-form" id="appointmentForm" dir="rtl"><fieldset><legend>موضوع الزيارة</legend><div class="service-options"><label><input type="radio" name="service" value="fabric" checked><span>التعرّف على الأقمشة</span></label><label><input type="radio" name="service" value="styling"><span>تنسيق الطبقات</span></label><label><input type="radio" name="service" value="atelier"><span>جولة في المشغل</span></label></div></fieldset><div class="form-row"><label>اليوم<input type="date" name="date" required></label><label>الوقت<select name="time" required><option value="">اختر الوقت</option><option>صباحاً</option><option>بعد الظهر</option><option>مساءً</option></select></label></div><div class="form-row"><label>الاسم<input type="text" name="name" placeholder="الاسم" required></label><label>البريد الإلكتروني<input type="email" name="email" placeholder="name@example.com" required></label></div><label class="message-label">ملاحظة للمشغل<textarea name="message" rows="2" placeholder="ما الذي تود معرفته؟"></textarea></label><button class="request-button" type="submit">أرسل طلب الزيارة</button><small class="form-note">نموذج تجريبي؛ لا تُحفظ البيانات ولا يُرسل الموعد.</small></form></section>
   </main>
 
-  <footer class="site-footer"><div class="page-wrap footer-main"><a class="footer-brand" href="#top"><span class="brand-letter">م</span><span class="brand-name">مَهْل</span><small>WINTER STUDIO</small></a><p>تفاصيل الشتاء، من مشغل مَهْل.</p><nav aria-label="روابط الصفحة"><a href="#lookbook">الإطلالات</a><a href="#materials">الأقمشة</a><a href="#appointment">المواعيد</a></nav></div><div class="page-wrap footer-bottom"><span>© ٢٠٢٦ مَهْل. الأسعار والمواعيد للعرض التجريبي.</span><span>محتوى أصلي لمجموعة مَهْل</span></div></footer>
+  <footer class="site-footer"><div class="page-wrap footer-main"><a class="footer-brand" href="#top"><span class="brand-letter">م</span><span class="brand-name">مَهْل</span><small>WINTER STUDIO</small></a><p>ملابس شتوية ترافق يومك.</p><nav aria-label="روابط الصفحة"><a href="#lookbook">الإطلالات</a><a href="#materials">الأقمشة</a><a href="#appointment">المواعيد</a></nav></div><div class="page-wrap footer-bottom"><span>© ٢٠٢٦ مَهْل. الأسعار ومواعيد الزيارة للعرض.</span><span>مجموعة شتوية من مَهْل</span></div></footer>
 
   <div class="drawer-backdrop" id="drawerBackdrop" hidden></div><aside class="cart-drawer" id="cartDrawer" aria-label="حقيبة التسوق" aria-hidden="true" inert><div class="drawer-head"><div><span class="eyebrow">اختياراتك من مَهْل</span><h2>الحقيبة <span id="drawerCount">(٠)</span></h2></div><button id="cartClose" type="button" aria-label="إغلاق الحقيبة">إغلاق</button></div><div class="cart-items" id="cartItems"><p class="cart-empty">لم تختر قطعة بعد.</p></div><div class="drawer-bottom"><div><span>المجموع</span><strong id="subtotal">٠ ر.س</strong></div><button id="checkoutButton" type="button">متابعة</button><small>معاينة فقط، لا تتم معالجة طلب أو دفعة.</small></div></aside><div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>

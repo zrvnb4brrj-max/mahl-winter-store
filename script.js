@@ -1,17 +1,17 @@
 (() => {
   const arabic = value => String(value).replace(/[0-9]/g, digit => '٠١٢٣٤٥٦٧٨٩'[digit]);
   const products = {
-    'coat-rime': {name:'معطف ريمة', detail:'صوف إيطالي · أزرق ثلجي', price:840, image:'assets/mahl-look-01.jpg'},
-    'knit-samar': {name:'كنزة سمر', detail:'ميرينو خفيف · موف هادئ', price:420, image:'assets/mahl-fabric.jpg'},
-    'shawl-nasaj': {name:'وشاح نسيج', detail:'نسيج محبوك · أخضر غابة', price:195, image:'assets/mahl-scarf.jpg'},
-    'jacket-madar': {name:'جاكيت مدار', detail:'صوف مصقول · توت داكن', price:710, image:'assets/mahl-look-02.jpg'},
-    'coat-ghaym': {name:'معطف غيم', detail:'صوف ناعم · رمادي حمامي', price:880, image:'assets/mahl-look-03.jpg'},
-    'layer-sahab': {name:'طبقة سحاب', detail:'نسيج دافئ · رمادي فاتح', price:360, image:'assets/mahl-look-03.jpg'}
+    'coat-rime': {name:'معطف سَكَن', detail:'صوف ناعم · أزرق جليدي', price:840, image:'assets/mahl-look-01.jpg'},
+    'knit-samar': {name:'كنزة هِتان', detail:'ميرينو خفيف · توتي باهت', price:420, image:'assets/mahl-fabric.jpg'},
+    'shawl-nasaj': {name:'وشاح سَرى', detail:'نسيج محبوك · أخضر صنوبر', price:195, image:'assets/mahl-scarf.jpg'},
+    'jacket-madar': {name:'جاكيت مَدى', detail:'صوف مصقول · بني قهوة', price:710, image:'assets/mahl-look-02.jpg'},
+    'coat-ghaym': {name:'معطف غَيم', detail:'صوف ناعم · رمادي دافئ', price:880, image:'assets/mahl-look-03.jpg'},
+    'layer-sahab': {name:'طبقة سَنا', detail:'نسيج دافئ · رملي', price:360, image:'assets/mahl-look-03.jpg'}
   };
   const looks = [
-    {name:'الصباح الهادئ', image:'assets/mahl-look-01.jpg', alt:'إطلالة نسائية بمعطف صوفي أزرق ثلجي', products:['coat-rime','knit-samar','shawl-nasaj']},
-    {name:'لون المدينة', image:'assets/mahl-look-02.jpg', alt:'إطلالة رجالية بجاكيت صوفي بلون التوت', products:['jacket-madar','knit-samar','shawl-nasaj']},
-    {name:'آخر النهار', image:'assets/mahl-look-03.jpg', alt:'إطلالتان شتويتان بألوان هادئة', products:['coat-ghaym','layer-sahab','shawl-nasaj']}
+    {name:'بداية هادئة', image:'assets/mahl-look-01.jpg', alt:'إطلالة نسائية بمعطف صوفي أزرق ثلجي', products:['coat-rime','knit-samar','shawl-nasaj']},
+    {name:'خطوة المدينة', image:'assets/mahl-look-02.jpg', alt:'إطلالة رجالية بجاكيت صوفي بلون التوت', products:['jacket-madar','knit-samar','shawl-nasaj']},
+    {name:'مساء دافئ', image:'assets/mahl-look-03.jpg', alt:'إطلالتان شتويتان بألوان هادئة', products:['coat-ghaym','layer-sahab','shawl-nasaj']}
   ];
   const productList = document.getElementById('lookProducts');
   const emptyLook = document.getElementById('emptyLook');
@@ -175,9 +175,9 @@
   });
 
   const fabrics = {
-    wool:{name:'صوف ناعم', description:'صوف ناعم بطيات هادئة، يوازن بين الدفء وخفة الحركة.', image:'assets/mahl-fabric.jpg', alt:'طيات صوف ناعم بألوان شتوية'},
-    knit:{name:'نسيج محبوك', description:'خيوط بارزة ولمسة دافئة تناسب الطبقات القريبة من الجسم.', image:'assets/mahl-scarf.jpg', alt:'وشاح صوفي محبوك بلون أخضر غابة'},
-    quilt:{name:'مبطن خفيف', description:'نسيج مبطن يمنح القطعة حجماً لطيفاً من دون ثقل زائد.', image:'assets/mahl-craft.jpg', alt:'نسيج مبطن أخضر يجري تثبيته في المشغل'}
+    wool:{name:'صوف ناعم', description:'ملمس صوفي متوازن يمنح دفئاً مناسباً من دون ثقل.', image:'assets/mahl-fabric.jpg', alt:'طيات صوف ناعم بألوان شتوية'},
+    knit:{name:'نسيج محبوك', description:'خيوط واضحة وملمس دافئ لطبقة مريحة قريبة من الجسم.', image:'assets/mahl-scarf.jpg', alt:'وشاح صوفي محبوك بلون أخضر غابة'},
+    quilt:{name:'مبطن خفيف', description:'نسيج مبطن خفيف يساعد على حفظ الدفء براحة.', image:'assets/mahl-craft.jpg', alt:'نسيج مبطن أخضر يجري تثبيته في المشغل'}
   };
   const fabricImage = document.getElementById('fabricImage');
   document.querySelectorAll('.fabric-option').forEach((button, index) => button.addEventListener('click', () => {
@@ -223,15 +223,15 @@
   }));
 
   const notes = [
-    'نحبّ القطعة التي تتذكرها اليد قبل أن تتذكرها العين.',
-    'ما يبقى من الشتاء هو ملمسٌ اخترناه بعناية.',
-    'الراحة تبدأ من تفصيل صغير يعرف مكانه.'
+    'أجمل ما في القطعة أن تشعر بها قبل أن تلاحظ تفاصيلها.',
+    'نختار الملمس الذي يجعل أيام البرد أهدأ.',
+    'تبدأ الراحة حين تكون كل غرزة في موضعها.'
   ];
   let noteIndex = 0;
   function setNote(index) {
     noteIndex = (index + notes.length) % notes.length;
     document.getElementById('studioQuote').textContent = notes[noteIndex];
-    document.getElementById('quoteLabel').textContent = `فكرة مَهْل / ${arabic(noteIndex + 1).padStart(2,'٠')}`;
+    document.getElementById('quoteLabel').textContent = `ملاحظة مَهْل / ${arabic(noteIndex + 1).padStart(2,'٠')}`;
     document.getElementById('quoteProgress').textContent = `${arabic(noteIndex + 1).padStart(2,'٠')} من ٠٣`;
     document.getElementById('noteImage').src = ['assets/mahl-look-03.jpg','assets/mahl-atelier.jpg','assets/mahl-look-02.jpg'][noteIndex];
     document.getElementById('noteImage').alt = ['إطلالة شتوية من مَهْل','تفاصيل داخل مشغل مَهْل','إطلالة رجالية بطبقات شتوية'][noteIndex];
@@ -269,6 +269,27 @@
       }, {passive:true});
     });
   }
+  const welcomeScreen = document.getElementById('welcomeScreen');
+  const welcomeStart = document.getElementById('welcomeStart');
+  const welcomeKey = 'mahl-welcome-seen-v1';
+  let showWelcome = true;
+  try { showWelcome = localStorage.getItem(welcomeKey) !== 'yes'; } catch (_) { showWelcome = true; }
+  if (showWelcome) {
+    welcomeScreen.hidden = false;
+    document.body.classList.add('welcome-open');
+    requestAnimationFrame(() => welcomeStart.focus());
+  }
+  function closeWelcome() {
+    if (welcomeScreen.hidden) return;
+    try { localStorage.setItem(welcomeKey, 'yes'); } catch (_) {}
+    welcomeScreen.classList.add('is-closing');
+    document.body.classList.remove('welcome-open');
+    setTimeout(() => { welcomeScreen.hidden = true; welcomeScreen.classList.remove('is-closing'); }, 420);
+    document.getElementById('brandLink')?.focus();
+  }
+  welcomeStart.addEventListener('click', closeWelcome);
+  welcomeScreen.addEventListener('keydown', event => { if (event.key === 'Escape') closeWelcome(); });
+
   renderLook(0);
   renderCart();
 })();
