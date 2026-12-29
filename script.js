@@ -178,6 +178,29 @@
     knit:{name:'نسيج محبوك', description:'خيوط واضحة وملمس دافئ لطبقة مريحة قريبة من الجسم.', image:'assets/mahl-scarf.jpg', alt:'وشاح صوفي محبوك بلون أخضر غابة'},
     quilt:{name:'مبطن خفيف', description:'نسيج مبطن خفيف يساعد على حفظ الدفء براحة.', image:'assets/mahl-craft.jpg', alt:'نسيج مبطن أخضر يجري تثبيته في المشغل'}
   };
+  function fadeImageTo(image, source, alt) {
+    if (!image || image.getAttribute('src') === source) { if (image) image.alt = alt; return; }
+    const token = String(Number(image.dataset.fadeToken || 0) + 1);
+    image.dataset.fadeToken = token;
+    const nextImage = new Image();
+    let started = false;
+    const swap = () => {
+      if (started || image.dataset.fadeToken !== token) return;
+      started = true;
+      image.style.opacity = '0';
+      const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180;
+      setTimeout(() => {
+        if (image.dataset.fadeToken !== token) return;
+        image.src = source;
+        image.alt = alt;
+        requestAnimationFrame(() => { if (image.dataset.fadeToken === token) image.style.opacity = '1'; });
+      }, delay);
+    };
+    nextImage.onload = swap;
+    nextImage.onerror = swap;
+    nextImage.src = source;
+    if (nextImage.complete) swap();
+  }
   const fabricImage = document.getElementById('fabricImage');
   document.querySelectorAll('.fabric-option').forEach((button, index) => button.addEventListener('click', () => {
     const fabric = fabrics[button.dataset.fabric];
@@ -186,8 +209,7 @@
       item.classList.toggle('is-active', active);
       item.setAttribute('aria-pressed', String(active));
     });
-    fabricImage.style.opacity = '0';
-    setTimeout(() => { fabricImage.src = fabric.image; fabricImage.alt = fabric.alt; fabricImage.style.opacity = '1'; }, 120);
+    fadeImageTo(fabricImage, fabric.image, fabric.alt);
     document.getElementById('fabricName').textContent = fabric.name;
     document.getElementById('fabricDescription').textContent = fabric.description;
     document.getElementById('fabricNumber').textContent = `${arabic(index + 1).padStart(2,'٠')} من ٠٣`;
@@ -216,8 +238,7 @@
       item.setAttribute('aria-pressed', String(active));
     });
     const image = document.getElementById('processImage');
-    image.style.opacity = '0';
-    setTimeout(() => { image.src = processSteps[index].image; image.alt = processSteps[index].alt; image.style.opacity = '1'; }, 130);
+    fadeImageTo(image, processSteps[index].image, processSteps[index].alt);
     document.getElementById('processImageLabel').textContent = `${arabic(index + 1).padStart(2,'٠')} / ٠٤`;
   }));
 
@@ -226,14 +247,25 @@
     'نختار الملمس الذي يجعل أيام البرد أهدأ.',
     'تبدأ الراحة حين تكون كل غرزة في موضعها.'
   ];
+  const noteImages = ['assets/mahl-look-03.jpg','assets/mahl-atelier.jpg','assets/mahl-look-02.jpg'];
+  const noteAlts = ['إطلالة شتوية من مَهْل','تفاصيل داخل مشغل مَهْل','إطلالة رجالية بطبقات شتوية'];
   let noteIndex = 0;
+  let noteTransitionTimer = 0;
   function setNote(index) {
+    const direction = index > noteIndex ? 1 : -1;
     noteIndex = (index + notes.length) % notes.length;
-    document.getElementById('studioQuote').textContent = notes[noteIndex];
-    document.getElementById('quoteLabel').textContent = `ملاحظة مَهْل / ${arabic(noteIndex + 1).padStart(2,'٠')}`;
-    document.getElementById('quoteProgress').textContent = `${arabic(noteIndex + 1).padStart(2,'٠')} من ٠٣`;
-    document.getElementById('noteImage').src = ['assets/mahl-look-03.jpg','assets/mahl-atelier.jpg','assets/mahl-look-02.jpg'][noteIndex];
-    document.getElementById('noteImage').alt = ['إطلالة شتوية من مَهْل','تفاصيل داخل مشغل مَهْل','إطلالة رجالية بطبقات شتوية'][noteIndex];
+    const nextIndex = noteIndex;
+    const noteCopy = document.querySelector('.note-copy');
+    clearTimeout(noteTransitionTimer);
+    noteCopy.style.setProperty('--note-direction', String(direction));
+    noteCopy.classList.add('is-changing');
+    fadeImageTo(document.getElementById('noteImage'), noteImages[nextIndex], noteAlts[nextIndex]);
+    noteTransitionTimer = setTimeout(() => {
+      document.getElementById('studioQuote').textContent = notes[nextIndex];
+      document.getElementById('quoteLabel').textContent = `ملاحظة مَهْل / ${arabic(nextIndex + 1).padStart(2,'٠')}`;
+      document.getElementById('quoteProgress').textContent = `${arabic(nextIndex + 1).padStart(2,'٠')} من ٠٣`;
+      noteCopy.classList.remove('is-changing');
+    }, reducedMotion ? 0 : 190);
   }
   document.getElementById('quotePrev').addEventListener('click', () => setNote(noteIndex - 1));
   document.getElementById('quoteNext').addEventListener('click', () => setNote(noteIndex + 1));
@@ -242,8 +274,14 @@
     if (event.currentTarget.reportValidity()) notify('النموذج تجريبي، ولم يتم إرسال طلب الموعد.');
   });
 
+  const revealTargets = '.philosophy-photo,.philosophy-copy,.section-heading,.edit-card,.craft-film > img,.craft-title,.material-copy,.fabric-arch,.process-copy,.process-visual,.note-image,.note-copy,.atelier-banner > img,.atelier-title,.appointment-heading,.appointment-form';
+  document.querySelectorAll(revealTargets).forEach(element => element.classList.add('reveal'));
+  document.querySelectorAll('.philosophy-copy,.section-heading,.craft-title,.material-copy,.process-copy,.note-copy,.atelier-title,.appointment-heading').forEach(element => element.classList.add('reveal-stagger'));
+  document.querySelectorAll('.philosophy-photo,.edit-card,.craft-film > img,.fabric-arch,.process-visual,.note-image,.atelier-banner > img').forEach(element => element.classList.add('reveal-image'));
+  document.querySelectorAll('.edit-card').forEach((element, index) => element.style.setProperty('--reveal-delay', `${index * 110}ms`));
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window && !reducedMotion) {
+    document.documentElement.classList.add('motion-ready');
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
     }), {threshold:.12});
@@ -271,25 +309,25 @@
   const welcomeScreen = document.getElementById('welcomeScreen');
   const welcomeStart = document.getElementById('welcomeStart');
   const welcomeVideo = document.getElementById('welcomeVideo');
-  const welcomeKey = 'mahl-welcome-seen-v2';
   welcomeVideo?.addEventListener('timeupdate', () => {
     const progress = Math.min(welcomeVideo.currentTime / 5, 1);
     welcomeVideo.style.setProperty('--welcome-video-position', `${100 - progress * 55}%`);
   });
-  let showWelcome = true;
-  try { showWelcome = localStorage.getItem(welcomeKey) !== 'yes'; } catch (_) { showWelcome = true; }
-  if (showWelcome) {
-    window.scrollTo({top:0,left:0,behavior:'instant'});
+  function openWelcome() {
+    welcomeScreen.classList.remove('is-closing');
     welcomeScreen.hidden = false;
     document.body.classList.add('welcome-open');
-    if (welcomeVideo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.scrollTo({top:0,left:0,behavior:'instant'});
+    if (welcomeVideo) {
+      try { welcomeVideo.currentTime = 0; } catch (_) {}
+    }
+    if (welcomeVideo && !reducedMotion) {
       welcomeVideo.play().catch(() => {});
     }
     requestAnimationFrame(() => welcomeStart.focus({preventScroll:true}));
   }
   function closeWelcome() {
     if (welcomeScreen.hidden) return;
-    try { localStorage.setItem(welcomeKey, 'yes'); } catch (_) {}
     welcomeScreen.classList.add('is-closing');
     document.body.classList.remove('welcome-open');
     welcomeVideo?.pause();
@@ -297,6 +335,8 @@
     setTimeout(() => { welcomeScreen.hidden = true; welcomeScreen.classList.remove('is-closing'); }, 420);
     document.getElementById('brandLink')?.focus({preventScroll:true});
   }
+  openWelcome();
+  window.addEventListener('pageshow', event => { if (event.persisted) openWelcome(); });
   welcomeStart.addEventListener('click', closeWelcome);
   welcomeScreen.addEventListener('keydown', event => { if (event.key === 'Escape') closeWelcome(); });
 
