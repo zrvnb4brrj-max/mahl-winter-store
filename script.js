@@ -39,6 +39,7 @@
     return `<article class="look-product" data-product-id="${id}"><img src="${item.image}" alt="${item.name}"><div class="look-product-copy"><small>${item.detail.split(' · ')[0]}</small><h2>${item.name}</h2><span>${item.detail.split(' · ')[1]}</span><strong>${arabic(item.price.toLocaleString('en-US'))} ر.س</strong></div><div class="look-product-actions"><button class="favorite-button" type="button" aria-label="حفظ ${item.name}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></button><button class="add-button" type="button" data-add="${id}" aria-label="إضافة ${item.name} إلى الحقيبة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>أضف</span></button></div></article>`;
   }
   function renderLook(index) {
+    const previousLook = currentLook;
     currentLook = index;
     const look = looks[index];
     lookButtons.forEach((button, i) => {
@@ -46,20 +47,17 @@
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', String(active));
     });
-    lookImage.parentElement.classList.add('is-changing');
-    const preload = new Image();
-    preload.onload = () => {
-      if (currentLook !== index) return;
-      lookImage.src = look.image;
-      lookImage.alt = look.alt;
-      lookImage.parentElement.classList.remove('is-changing');
-    };
-    preload.onerror = () => { if (currentLook === index) lookImage.parentElement.classList.remove('is-changing'); };
-    preload.src = look.image;
+    fadeImageTo(lookImage, look.image, look.alt, {direction:index >= previousLook ? 1 : -1, scale:'1.02'});
     document.getElementById('lookCaption').textContent = look.name;
     document.getElementById('stageCaption').textContent = look.name;
     document.getElementById('stageIndex').textContent = `LOOK / ${arabic(index + 1).padStart(2,'٠')}`;
     productList.innerHTML = look.products.map(productMarkup).join('');
+    const enteringProducts = [...productList.querySelectorAll('.look-product')];
+    enteringProducts.forEach((card, position) => {
+      card.classList.add('product-enter');
+      card.style.setProperty('--product-delay', `${position * 110}ms`);
+    });
+    requestAnimationFrame(() => enteringProducts.forEach(card => card.classList.add('is-entered')));
     document.getElementById('lookCount').textContent = `${arabic(look.products.length).padStart(2,'٠')} قطع`;
     searchInput.value = '';
     filterLookProducts('');
@@ -178,28 +176,64 @@
     knit:{name:'نسيج محبوك', description:'خيوط واضحة وملمس دافئ لطبقة مريحة قريبة من الجسم.', image:'assets/mahl-scarf.jpg', alt:'وشاح صوفي محبوك بلون أخضر غابة'},
     quilt:{name:'مبطن خفيف', description:'نسيج مبطن خفيف يساعد على حفظ الدفء براحة.', image:'assets/mahl-craft.jpg', alt:'نسيج مبطن أخضر يجري تثبيته في المشغل'}
   };
-  function fadeImageTo(image, source, alt) {
-    if (!image || image.getAttribute('src') === source) { if (image) image.alt = alt; return; }
-    const token = String(Number(image.dataset.fadeToken || 0) + 1);
-    image.dataset.fadeToken = token;
-    const nextImage = new Image();
+  const imageTransitions = new WeakMap();
+  function fadeImageTo(image, source, alt, options = {}) {
+    if (!image) return;
+    const previous = imageTransitions.get(image);
+    if (previous) {
+      clearTimeout(previous.timer);
+      image.src = previous.source;
+      image.alt = previous.alt;
+      previous.layer.remove();
+      imageTransitions.delete(image);
+    }
+    const nextSource = new URL(source, document.baseURI).href;
+    const currentSource = image.currentSrc || new URL(image.getAttribute('src') || '', document.baseURI).href;
+    if (currentSource === nextSource) { image.alt = alt; return; }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      image.src = source;
+      image.alt = alt;
+      return;
+    }
+    const parent = image.parentElement;
+    if (!parent) { image.src = source; image.alt = alt; return; }
+    const computed = getComputedStyle(image);
+    if (computed.position === 'static') parent.classList.add('image-transition-frame');
+    const layer = new Image();
+    layer.className = 'image-crossfade-layer';
+    layer.alt = '';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.style.objectFit = computed.objectFit;
+    layer.style.objectPosition = computed.objectPosition;
+    layer.style.setProperty('--crossfade-shift', `${Number(options.direction ?? 1) * 12}px`);
+    layer.style.setProperty('--crossfade-scale', options.scale || '1.015');
+    const transition = {layer, source, alt, timer:0};
+    imageTransitions.set(image, transition);
     let started = false;
-    const swap = () => {
-      if (started || image.dataset.fadeToken !== token) return;
-      started = true;
-      image.style.opacity = '0';
-      const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180;
-      setTimeout(() => {
-        if (image.dataset.fadeToken !== token) return;
-        image.src = source;
-        image.alt = alt;
-        requestAnimationFrame(() => { if (image.dataset.fadeToken === token) image.style.opacity = '1'; });
-      }, delay);
+    const finish = () => {
+      if (imageTransitions.get(image) !== transition) return;
+      clearTimeout(transition.timer);
+      image.src = source;
+      image.alt = alt;
+      layer.remove();
+      imageTransitions.delete(image);
     };
-    nextImage.onload = swap;
-    nextImage.onerror = swap;
-    nextImage.src = source;
-    if (nextImage.complete) swap();
+    const begin = () => {
+      if (started || imageTransitions.get(image) !== transition) return;
+      started = true;
+      parent.appendChild(layer);
+      layer.addEventListener('transitionend', event => {
+        if (event.propertyName === 'opacity') finish();
+      });
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (imageTransitions.get(image) === transition) layer.classList.add('is-visible');
+      }));
+      transition.timer = setTimeout(finish, 560);
+    };
+    layer.addEventListener('load', begin, {once:true});
+    layer.addEventListener('error', finish, {once:true});
+    layer.src = source;
+    if (layer.complete && layer.naturalWidth) begin();
   }
   const fabricImage = document.getElementById('fabricImage');
   document.querySelectorAll('.fabric-option').forEach((button, index) => button.addEventListener('click', () => {
@@ -209,7 +243,7 @@
       item.classList.toggle('is-active', active);
       item.setAttribute('aria-pressed', String(active));
     });
-    fadeImageTo(fabricImage, fabric.image, fabric.alt);
+    fadeImageTo(fabricImage, fabric.image, fabric.alt, {direction:1, scale:'1.025'});
     document.getElementById('fabricName').textContent = fabric.name;
     document.getElementById('fabricDescription').textContent = fabric.description;
     document.getElementById('fabricNumber').textContent = `${arabic(index + 1).padStart(2,'٠')} من ٠٣`;
@@ -238,7 +272,7 @@
       item.setAttribute('aria-pressed', String(active));
     });
     const image = document.getElementById('processImage');
-    fadeImageTo(image, processSteps[index].image, processSteps[index].alt);
+    fadeImageTo(image, processSteps[index].image, processSteps[index].alt, {direction:0, scale:'1.012'});
     document.getElementById('processImageLabel').textContent = `${arabic(index + 1).padStart(2,'٠')} / ٠٤`;
   }));
 
@@ -256,16 +290,22 @@
     noteIndex = (index + notes.length) % notes.length;
     const nextIndex = noteIndex;
     const noteCopy = document.querySelector('.note-copy');
+    const enterFrom = direction > 0 ? -1 : 1;
     clearTimeout(noteTransitionTimer);
-    noteCopy.style.setProperty('--note-direction', String(direction));
-    noteCopy.classList.add('is-changing');
-    fadeImageTo(document.getElementById('noteImage'), noteImages[nextIndex], noteAlts[nextIndex]);
+    noteCopy.classList.remove('is-entering','is-leaving');
+    noteCopy.style.setProperty('--note-exit', `${-enterFrom * 14}px`);
+    noteCopy.style.setProperty('--note-entry', `${enterFrom * 14}px`);
+    noteCopy.classList.add('is-leaving');
+    fadeImageTo(document.getElementById('noteImage'), noteImages[nextIndex], noteAlts[nextIndex], {direction:enterFrom, scale:'1.01'});
     noteTransitionTimer = setTimeout(() => {
       document.getElementById('studioQuote').textContent = notes[nextIndex];
       document.getElementById('quoteLabel').textContent = `ملاحظة مَهْل / ${arabic(nextIndex + 1).padStart(2,'٠')}`;
       document.getElementById('quoteProgress').textContent = `${arabic(nextIndex + 1).padStart(2,'٠')} من ٠٣`;
-      noteCopy.classList.remove('is-changing');
-    }, reducedMotion ? 0 : 190);
+      noteCopy.classList.remove('is-leaving');
+      noteCopy.classList.add('is-entering');
+      void noteCopy.offsetWidth;
+      requestAnimationFrame(() => noteCopy.classList.remove('is-entering'));
+    }, reducedMotion ? 0 : 220);
   }
   document.getElementById('quotePrev').addEventListener('click', () => setNote(noteIndex - 1));
   document.getElementById('quoteNext').addEventListener('click', () => setNote(noteIndex + 1));
@@ -274,11 +314,13 @@
     if (event.currentTarget.reportValidity()) notify('النموذج تجريبي، ولم يتم إرسال طلب الموعد.');
   });
 
-  const revealTargets = '.philosophy-photo,.philosophy-copy,.section-heading,.edit-card,.craft-film > img,.craft-title,.material-copy,.fabric-arch,.process-copy,.process-visual,.note-image,.note-copy,.atelier-banner > img,.atelier-title,.appointment-heading,.appointment-form';
+  const revealTargets = '.philosophy-photo,.philosophy-copy,.section-heading,.edit-card,.craft-film > img,.craft-title,.material-copy,.fabric-arch,.process-copy,.process-visual,.note-image,.note-copy,.atelier-banner > img,.atelier-title,.appointment-heading,.appointment-form,.site-footer .footer-main,.site-footer .footer-bottom';
   document.querySelectorAll(revealTargets).forEach(element => element.classList.add('reveal'));
   document.querySelectorAll('.philosophy-copy,.section-heading,.craft-title,.material-copy,.process-copy,.note-copy,.atelier-title,.appointment-heading').forEach(element => element.classList.add('reveal-stagger'));
   document.querySelectorAll('.philosophy-photo,.edit-card,.craft-film > img,.fabric-arch,.process-visual,.note-image,.atelier-banner > img').forEach(element => element.classList.add('reveal-image'));
-  document.querySelectorAll('.edit-card').forEach((element, index) => element.style.setProperty('--reveal-delay', `${index * 110}ms`));
+  document.querySelectorAll('.edit-card').forEach((element, index) => element.style.setProperty('--reveal-delay', `${index * 120}ms`));
+  document.querySelectorAll('.process-step').forEach((element, index) => element.style.setProperty('--step-delay', `${index * 125}ms`));
+  document.querySelectorAll('.site-footer .footer-main,.site-footer .footer-bottom').forEach(element => element.classList.add('reveal-in-place'));
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window && !reducedMotion) {
     document.documentElement.classList.add('motion-ready');
