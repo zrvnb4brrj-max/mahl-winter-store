@@ -6,6 +6,14 @@
   <meta name="theme-color" content="#f5f4f0">
   <meta name="description" content="مَهْل، طبقات شتوية مختارة للنساء والرجال، تجمع الراحة بالتفاصيل الهادئة." />
   <title>مَهْل | اختيارات الشتاء</title>
+  <script>
+    try { history.scrollRestoration = 'manual'; } catch (_) {}
+    const navigationEntry = performance.getEntriesByType('navigation')[0];
+    const isPageReload = navigationEntry?.type === 'reload';
+    window.addEventListener('pageshow', () => {
+      if (isPageReload || !location.hash) window.scrollTo({top:0,left:0,behavior:'instant'});
+    });
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -69,9 +77,9 @@
       <aside class="product-rail" dir="rtl" aria-label="قطع الإطلالة المختارة">
         <div class="rail-heading"><span class="eyebrow">من الإطلالة</span><span id="lookCount">٠٣ قطع</span></div>
         <div class="look-products" id="lookProducts" aria-live="polite">
-          <article class="look-product" data-product-id="coat-rime"><img src="assets/mahl-look-01.jpg" alt="معطف سَكَن"><div class="look-product-copy"><small>صوف ناعم</small><h2>معطف سَكَن</h2><span>أزرق جليدي</span><strong>٨٤٠ ر.س</strong></div><div class="look-product-actions"><button class="favorite-button" type="button" aria-label="حفظ معطف سَكَن" aria-pressed="false">♡</button><button class="add-button" type="button" data-add="coat-rime" aria-label="إضافة معطف سَكَن إلى الحقيبة">أضف</button></div></article>
-          <article class="look-product" data-product-id="knit-samar"><img src="assets/mahl-fabric.jpg" alt="كنزة هِتان"><div class="look-product-copy"><small>ميرينو خفيف</small><h2>كنزة هِتان</h2><span>توتي باهت</span><strong>٤٢٠ ر.س</strong></div><div class="look-product-actions"><button class="favorite-button" type="button" aria-label="حفظ كنزة هِتان" aria-pressed="false">♡</button><button class="add-button" type="button" data-add="knit-samar" aria-label="إضافة كنزة هِتان إلى الحقيبة">أضف</button></div></article>
-          <article class="look-product" data-product-id="shawl-nasaj"><img src="assets/mahl-scarf.jpg" alt="وشاح سَرى"><div class="look-product-copy"><small>نسيج محبوك</small><h2>وشاح سَرى</h2><span>أخضر صنوبر</span><strong>١٩٥ ر.س</strong></div><div class="look-product-actions"><button class="favorite-button" type="button" aria-label="حفظ وشاح سَرى" aria-pressed="false">♡</button><button class="add-button" type="button" data-add="shawl-nasaj" aria-label="إضافة وشاح سَرى إلى الحقيبة">أضف</button></div></article>
+          <article class="look-product" data-product-id="coat-rime"><img src="assets/mahl-look-01.jpg" alt="معطف سَكَن"><div class="look-product-copy"><small>صوف ناعم</small><h2>معطف سَكَن</h2><span>أزرق جليدي</span><strong>٨٤٠ ر.س</strong></div><div class="look-product-actions"><button class="favorite-button" type="button" aria-label="حفظ معطف سَكَن" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></button><button class="add-button" type="button" data-add="coat-rime" aria-label="إضافة معطف سَكَن إلى الحقيبة">أضف</button></div></article>
+          <article class="look-product" data-product-id="knit-samar"><img src="assets/mahl-look-02.jpg" alt="كنزة هِتان"><div class="look-product-copy"><small>ميرينو خفيف</small><h2>كنزة هِتان</h2><span>توتي باهت</span><strong>٤٢٠ ر.س</strong></div><div class="look-product-actions"><button class="favorite-button" type="button" aria-label="حفظ كنزة هِتان" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></button><button class="add-button" type="button" data-add="knit-samar" aria-label="إضافة كنزة هِتان إلى الحقيبة">أضف</button></div></article>
+          <article class="look-product" data-product-id="shawl-nasaj"><img src="assets/mahl-scarf.jpg" alt="وشاح سَرى"><div class="look-product-copy"><small>نسيج محبوك</small><h2>وشاح سَرى</h2><span>أخضر صنوبر</span><strong>١٩٥ ر.س</strong></div><div class="look-product-actions"><button class="favorite-button" type="button" aria-label="حفظ وشاح سَرى" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></button><button class="add-button" type="button" data-add="shawl-nasaj" aria-label="إضافة وشاح سَرى إلى الحقيبة">أضف</button></div></article>
         </div>
         <p class="empty-look" id="emptyLook" hidden>لا توجد قطعة بهذا الاسم ضمن الإطلالة.</p>
         <span class="rail-note">التفاصيل تبدأ من الخامة</span>

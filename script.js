@@ -2,7 +2,7 @@
   const arabic = value => String(value).replace(/[0-9]/g, digit => '٠١٢٣٤٥٦٧٨٩'[digit]);
   const products = {
     'coat-rime': {name:'معطف سَكَن', detail:'صوف ناعم · أزرق جليدي', price:840, image:'assets/mahl-look-01.jpg'},
-    'knit-samar': {name:'كنزة هِتان', detail:'ميرينو خفيف · توتي باهت', price:420, image:'assets/mahl-fabric.jpg'},
+    'knit-samar': {name:'كنزة هِتان', detail:'ميرينو خفيف · توتي باهت', price:420, image:'assets/mahl-look-02.jpg'},
     'shawl-nasaj': {name:'وشاح سَرى', detail:'نسيج محبوك · أخضر صنوبر', price:195, image:'assets/mahl-scarf.jpg'},
     'jacket-madar': {name:'جاكيت مَدى', detail:'صوف مصقول · بني قهوة', price:710, image:'assets/mahl-look-02.jpg'},
     'coat-ghaym': {name:'معطف غَيم', detail:'صوف ناعم · رمادي دافئ', price:880, image:'assets/mahl-look-03.jpg'},
@@ -36,7 +36,7 @@
   }
   function productMarkup(id) {
     const item = products[id];
-    return `<article class="look-product" data-product-id="${id}"><img src="${item.image}" alt="${item.name}"><div class="look-product-copy"><small>${item.detail.split(' · ')[0]}</small><h2>${item.name}</h2><span>${item.detail.split(' · ')[1]}</span><strong>${arabic(item.price.toLocaleString('en-US'))} ر.س</strong></div><div class="look-product-actions"><button class="favorite-button" type="button" aria-label="حفظ ${item.name}" aria-pressed="false">♡</button><button class="add-button" type="button" data-add="${id}" aria-label="إضافة ${item.name} إلى الحقيبة">أضف</button></div></article>`;
+    return `<article class="look-product" data-product-id="${id}"><img src="${item.image}" alt="${item.name}"><div class="look-product-copy"><small>${item.detail.split(' · ')[0]}</small><h2>${item.name}</h2><span>${item.detail.split(' · ')[1]}</span><strong>${arabic(item.price.toLocaleString('en-US'))} ر.س</strong></div><div class="look-product-actions"><button class="favorite-button" type="button" aria-label="حفظ ${item.name}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></button><button class="add-button" type="button" data-add="${id}" aria-label="إضافة ${item.name} إلى الحقيبة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>أضف</span></button></div></article>`;
   }
   function renderLook(index) {
     currentLook = index;
@@ -142,7 +142,6 @@
     if (favorite) {
       const active = favorite.getAttribute('aria-pressed') !== 'true';
       favorite.setAttribute('aria-pressed', String(active));
-      favorite.textContent = active ? '♥' : '♡';
       notify(active ? 'حفظنا القطعة في قائمتك.' : 'أزلنا القطعة من قائمتك.');
     }
   });
@@ -279,10 +278,6 @@
   });
   let showWelcome = true;
   try { showWelcome = localStorage.getItem(welcomeKey) !== 'yes'; } catch (_) { showWelcome = true; }
-  try { history.scrollRestoration = 'manual'; } catch (_) {}
-  window.addEventListener('pageshow', () => {
-    if (!window.location.hash) window.scrollTo({top:0,left:0,behavior:'instant'});
-  });
   if (showWelcome) {
     window.scrollTo({top:0,left:0,behavior:'instant'});
     welcomeScreen.hidden = false;
