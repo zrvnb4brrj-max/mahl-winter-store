@@ -25,7 +25,10 @@ body,button,input,select,textarea{font-family:'Noto Sans Arabic',sans-serif}
 *,*::before,*::after{font-style:normal!important}
 em{font-family:'Noto Sans Arabic',sans-serif!important;font-style:normal!important;font-weight:600!important;color:var(--wine)}
 .welcome-open{overflow:hidden}
-.welcome-screen{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,rgba(28,30,26,.94),rgba(42,41,36,.75)),url('assets/mahl-atelier.jpg') center 48%/cover;color:#fff;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease}
+.welcome-screen{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:24px;background:#242521;color:#fff;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease}
+.welcome-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.78)}
+.welcome-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,26,22,.86),rgba(25,26,22,.55) 28%,rgba(29,28,25,.12) 62%);pointer-events:none}
+.welcome-screen .welcome-card{position:relative;z-index:1;justify-self:left;width:min(42%,500px);margin-inline:clamp(8px,4vw,56px)}
 .welcome-screen[hidden]{display:none}
 .welcome-screen.is-closing{opacity:0;visibility:hidden;pointer-events:none}
 .welcome-card{width:min(100%,670px);display:flex;flex-direction:column;align-items:center;text-align:center;animation:welcomeEnter .75s cubic-bezier(.2,.7,.2,1) both}
@@ -38,5 +41,5 @@ em{font-family:'Noto Sans Arabic',sans-serif!important;font-style:normal!importa
 .welcome-start:hover{background:transparent;color:#fff;transform:translateY(-2px)}
 .welcome-footnote{margin-top:34px;color:#d1cdc4;font-size:10px;letter-spacing:.08em}
 @keyframes welcomeEnter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:600px){.welcome-card h1{font-size:51px}.welcome-card p{font-size:12px;max-width:300px}.welcome-mark{width:56px;height:56px;font-size:27px;margin-bottom:18px}.welcome-footnote{margin-top:26px}}
+@media(max-width:600px){.welcome-screen{align-items:end;padding:20px 18px max(24px,env(safe-area-inset-bottom))}.welcome-video{object-position:var(--welcome-video-position,100%) center}.welcome-shade{background:linear-gradient(to top,rgba(22,23,20,.94),rgba(22,23,20,.68) 32%,rgba(22,23,20,.05) 70%)}.welcome-screen .welcome-card{justify-self:center;width:min(100%,340px);margin:0}.welcome-card h1{font-size:35px;line-height:1.2;margin:8px 0}.welcome-card p{font-size:12px;max-width:300px;line-height:1.7}.welcome-mark{width:40px;height:40px;font-size:23px;margin-bottom:8px}.welcome-kicker{font-size:10px}.welcome-start{margin-top:16px}.welcome-footnote{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.welcome-card{animation:none}.welcome-screen,.welcome-start{transition:none}}

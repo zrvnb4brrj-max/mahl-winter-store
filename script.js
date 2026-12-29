@@ -271,21 +271,36 @@
   }
   const welcomeScreen = document.getElementById('welcomeScreen');
   const welcomeStart = document.getElementById('welcomeStart');
-  const welcomeKey = 'mahl-welcome-seen-v1';
+  const welcomeVideo = document.getElementById('welcomeVideo');
+  const welcomeKey = 'mahl-welcome-seen-v2';
+  welcomeVideo?.addEventListener('timeupdate', () => {
+    const progress = Math.min(welcomeVideo.currentTime / 5, 1);
+    welcomeVideo.style.setProperty('--welcome-video-position', `${100 - progress * 55}%`);
+  });
   let showWelcome = true;
   try { showWelcome = localStorage.getItem(welcomeKey) !== 'yes'; } catch (_) { showWelcome = true; }
+  try { history.scrollRestoration = 'manual'; } catch (_) {}
+  window.addEventListener('pageshow', () => {
+    if (!window.location.hash) window.scrollTo({top:0,left:0,behavior:'instant'});
+  });
   if (showWelcome) {
+    window.scrollTo({top:0,left:0,behavior:'instant'});
     welcomeScreen.hidden = false;
     document.body.classList.add('welcome-open');
-    requestAnimationFrame(() => welcomeStart.focus());
+    if (welcomeVideo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      welcomeVideo.play().catch(() => {});
+    }
+    requestAnimationFrame(() => welcomeStart.focus({preventScroll:true}));
   }
   function closeWelcome() {
     if (welcomeScreen.hidden) return;
     try { localStorage.setItem(welcomeKey, 'yes'); } catch (_) {}
     welcomeScreen.classList.add('is-closing');
     document.body.classList.remove('welcome-open');
+    welcomeVideo?.pause();
+    window.scrollTo({top:0,left:0,behavior:'instant'});
     setTimeout(() => { welcomeScreen.hidden = true; welcomeScreen.classList.remove('is-closing'); }, 420);
-    document.getElementById('brandLink')?.focus();
+    document.getElementById('brandLink')?.focus({preventScroll:true});
   }
   welcomeStart.addEventListener('click', closeWelcome);
   welcomeScreen.addEventListener('keydown', event => { if (event.key === 'Escape') closeWelcome(); });
